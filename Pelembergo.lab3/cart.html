@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#fa9fb6;
+    background:#f8cfd9;
+    margin:0;
+    padding:0;
+}
+
+.product-container{
+    max-width:800px;
+    margin:40px auto;
+    background:rgb(250, 130, 130);
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#d80338;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+td:first-child{
+    background:#f8dede;
+    font-weight:bold;
+    width:30%;
+}
+
+.cart{
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.cart input{
+    width:60px;
+    padding:5px;
+}
+
+.cart button{
+    background:#e26d8a;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.cart button:hover{
+    background:#d45c79;
+}
+
+@media(max-width:600px){}
+
+.product-container{
+    margin:20px;
+    padding:20px;
+}
+
+.cart{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+
+h1{
+    font: size 27px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Your Cart</h1>
+
+<ul>
+    <li>
+        <img src="hoodie.jpg" alt="Cotton Hoodie" width="50">
+        <h3>Premium Cotton Hoodie</h3>
+        <p>₱599</p>
+        <input type="number" value="1">
+    </li>
+</ul>
+
+<section>
+    <h2>Subtotal: </h2>
+</section>
+
+<a href="checkout.html">Proceed to Checkout</a>
+
+<section>
+    <p>Your cart is currently empty.</p>
+</section>
+
+</body>
+</html>
