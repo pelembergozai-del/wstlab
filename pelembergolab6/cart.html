@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Cart</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f8cfd9;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    max-width:800px;
+    margin:40px auto;
+    background:rgb(250, 130, 130);
+    padding:30px;
+    border-radius:10px;
+}
+
+h1{
+    color:#d80338;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    background:white;
+    margin-bottom:10px;
+    padding:10px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+img{
+    width:50px;
+}
+
+input{
+    width:60px;
+}
+
+button{
+    background:#e26d8a;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#d45c79;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Your Cart</h1>
+
+<ul id="cart-list"></ul>
+
+<h2>Subtotal: ₱<span id="total">0</span></h2>
+
+<a href="checkout.html">Proceed to Checkout</a>
+
+<p id="empty-msg"></p>
+
+</div>
+
+<script>
+// GET CART FROM STORAGE
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// DISPLAY CART
+function renderCart(){
+  const list = document.querySelector('#cart-list');
+  const emptyMsg = document.querySelector('#empty-msg');
+
+  list.innerHTML = "";
+
+  if(cart.length === 0){
+    emptyMsg.textContent = "Your cart is currently empty.";
+    document.querySelector('#total').textContent = "0";
+    return;
+  } else {
+    emptyMsg.textContent = "";
+  }
+
+  cart.forEach((item, index) => {
+    const li = document.createElement('li');
+
+    const img = document.createElement('img');
+    img.src = item.image;
+
+    const name = document.createElement('h3');
+    name.textContent = item.name;
+
+    const price = document.createElement('p');
+    price.textContent = "₱" + item.price;
+
+    const qty = document.createElement('input');
+    qty.type = "number";
+    qty.value = item.qty || 1;
+    qty.min = 1;
+
+    // UPDATE QUANTITY
+    qty.addEventListener('change', () => {
+      item.qty = parseInt(qty.value);
+      saveCart();
+      renderCart();
+    });
+
+    // REMOVE BUTTON
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = "Remove";
+
+    removeBtn.addEventListener('click', () => {
+      cart.splice(index, 1);
+      saveCart();
+      renderCart();
+    });
+
+    li.appendChild(img);
+    li.appendChild(name);
+    li.appendChild(price);
+    li.appendChild(qty);
+    li.appendChild(removeBtn);
+
+    list.appendChild(li);
+  });
+
+  // CALCULATE TOTAL
+  const total = cart.reduce((sum, item) => {
+    return sum + (item.price * (item.qty || 1));
+  }, 0);
+
+  document.querySelector('#total').textContent = total.toFixed(2);
+}
+
+// SAVE CART
+function saveCart(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

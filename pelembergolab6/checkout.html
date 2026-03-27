@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#fad3dc;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    max-width:800px;
+    margin:40px auto;
+    background:rgb(250, 130, 130);
+    padding:30px;
+    border-radius:10px;
+}
+
+h1{
+    text-align:center;
+    color:#d80338;
+}
+
+section, aside{
+    margin-bottom:20px;
+}
+
+#order-list{
+    background:white;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* button */
+button{
+    padding:10px;
+    background:#d80338;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SHIPPING -->
+<section>
+    <h1>Shipping Address</h1>
+    <form id="checkout-form">
+        <label>Name: <input type="text" id="name"></label><br><br>
+        <label>Street: <input type="text" id="street"></label><br><br>
+        <label>Zip Code: <input type="text" id="zip"></label>
+    </form>
+</section>
+
+<!-- PAYMENT -->
+<section>
+    <h1>Payment</h1>
+    <label><input type="radio" name="payment" value="card"> Credit Card</label>
+    <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+</section>
+
+<!-- ORDER SUMMARY -->
+<aside>
+    <h2>Order Summary</h2>
+    <ul id="order-list"></ul>
+    <p>Shipping: <b>Free</b></p>
+    <p><b>Total: ₱<span id="total">0</span></b></p>
+</aside>
+
+<button id="placeOrder">Place Order</button>
+
+</div>
+
+<script>
+// GET CART FROM LOCAL STORAGE
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// DISPLAY ORDER
+function renderOrder(){
+  const list = document.querySelector('#order-list');
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item.name + " - ₱" + item.price;
+    list.appendChild(li);
+  });
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  document.querySelector('#total').textContent = total.toFixed(2);
+}
+
+renderOrder();
+
+
+// ================= VALIDATION =================
+document.querySelector('#placeOrder').addEventListener('click', function(){
+
+  const name = document.querySelector('#name').value;
+  const street = document.querySelector('#street').value;
+  const zip = document.querySelector('#zip').value;
+  const payment = document.querySelector('input[name="payment"]:checked');
+
+  if(name === "" || street === "" || zip === ""){
+    alert("Please fill out all fields!");
+    return;
+  }
+
+  if(!payment){
+    alert("Please select payment method!");
+    return;
+  }
+
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+
+  alert("Order successful!");
+
+  // CLEAR CART
+  localStorage.removeItem("cart");
+
+  // REDIRECT
+  window.location.href = "products.html";
+});
+</script>
+
+</body>
+</html>
