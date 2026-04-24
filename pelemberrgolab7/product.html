@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f8cfd9;}
+main{display:flex;gap:20px;padding:20px;}
+
+aside{
+width:250px;background:white;padding:15px;border-radius:10px;
+}
+
+.product-grid{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
+
+.card{
+background:white;padding:15px;border-radius:10px;text-align:center;
+}
+
+button{
+background:#d80338;color:white;border:none;padding:8px;border-radius:5px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<aside>
+<h2>Filters</h2>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="account.html">Account</a>
+<a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+</aside>
+
+<div class="product-grid" id="grid"></div>
+
+</main>
+
+<script>
+
+let products = [
+{ name:"Shirt", price:200, category:"fitted" },
+{ name:"Hoodie", price:500, category:"over-size" },
+{ name:"Shoes", price:800, category:"fitted" }
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function render(){
+let grid = document.getElementById("grid");
+grid.innerHTML = "";
+
+products.forEach(p=>{
+grid.innerHTML += `
+<div class="card">
+<h3>${p.name}</h3>
+<p>₱${p.price}</p>
+<button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+</div>`;
+});
+}
+
+function addToCart(item){
+cart.push(item);
+localStorage.setItem("cart", JSON.stringify(cart));
+updateCart();
+}
+
+function updateCart(){
+document.getElementById("cart-count").innerText = cart.length;
+}
+
+render();
+updateCart();
+
+</script>
+
+</body>
+</html>

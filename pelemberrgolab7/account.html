@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Account</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f8cfd9;}
+main{display:flex;gap:20px;padding:20px;}
+
+aside{
+width:250px;background:white;padding:15px;border-radius:10px;
+}
+
+.content{flex:1;}
+
+.order{
+background:white;padding:15px;margin-bottom:10px;border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<aside>
+<h2>Account</h2>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+</aside>
+
+<div class="content">
+
+<h2>Your Orders</h2>
+
+<div class="order">
+Order #001 - Delivered
+</div>
+
+<div class="order">
+Order #002 - Delivered
+</div>
+
+</div>
+
+</main>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.length;
+</script>
+
+</body>
+</html>
+
+function render(){
+let box = document.getElementById("cartItems");
+box.innerHTML = "";
+
+let total = 0;
+
+cart.forEach((item,i)=>{
+total += item.price;
+
+box.innerHTML += `
+<div class="item">
+<b>${item.name}</b> - ₱${item.price}
+<button onclick="removeItem(${i})">Remove</button>
+</div>`;
+});
+
+document.getElementById("total").innerText = "Total: ₱" + total;
+}
+
+function removeItem(i){
+cart.splice(i,1);
+localStorage.setItem("cart", JSON.stringify(cart));
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>

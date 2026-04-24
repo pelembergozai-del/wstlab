@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | E-Commerce</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f8cfd9;}
+
+main{display:flex;gap:20px;padding:20px;}
+
+aside{
+width:250px;background:white;padding:15px;border-radius:10px;
+}
+
+aside a{
+display:block;margin:10px 0;color:#d80338;text-decoration:none;font-weight:bold;
+}
+
+.content{flex:1;}
+
+.hero{
+background:white;padding:20px;border-radius:10px;text-align:center;
+}
+
+.hero h1{color:#d80338;}
+
+.card{
+background:white;padding:15px;border-radius:10px;margin-top:15px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<aside>
+<h2>Menu</h2>
+<a href="home.html">Home</a>
+<a href="products.html">Products</a>
+<a href="account.html">Account</a>
+<a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+</aside>
+
+<section class="content">
+
+<div class="hero">
+<h1>Welcome to E-Store</h1>
+<p>Best deals online</p>
+</div>
+
+<div class="card">
+<h3>Featured Deals</h3>
+<p>Up to 50% off</p>
+</div>
+
+</section>
+
+</main>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cart-count").innerText = cart.length;
+</script>
+
+</body>
+</html>
