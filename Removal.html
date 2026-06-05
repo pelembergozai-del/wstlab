@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio</title>
+
+    <style>
+
+        /* CSS VARIABLES */
+        :root{
+            --primary-color: #1e3a8a;
+            --secondary-color: #2563eb;
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+            --white-color: #ffffff;
+        }
+
+        /* SMOOTH SCROLL */
+        html{
+            scroll-behavior: smooth;
+        }
+
+        /* GENERAL */
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+        }
+
+        /* NAVIGATION */
+        nav{
+            width: 220px;
+            height: 100vh;
+            background: var(--primary-color);
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo{
+            color: var(--white-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        nav a{
+            text-decoration: none;
+            color: var(--white-color);
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            background: var(--white-color);
+            color: var(--primary-color);
+        }
+
+        /* MAIN CONTENT */
+        main{
+            margin-left: 220px;
+            width: calc(100% - 220px);
+        }
+
+        /* HERO */
+        #hero{
+            height: 100vh;
+            background: linear-gradient(to right, #1e3a8a, #2563eb);
+            color: var(--white-color);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content h1{
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .title{
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content button{
+            padding: 12px 25px;
+            border: none;
+            background: var(--white-color);
+            color: var(--primary-color);
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero-content button:hover{
+            background: #dbeafe;
+        }
+
+        /* SECTIONS */
+        section{
+            padding: 60px 40px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        section h2{
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* CARDS */
+        .card{
+            background: var(--white-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card ul{
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        /* SKILLS */
+        .skills-list{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .skills-list li{
+            background: var(--secondary-color);
+            color: var(--white-color);
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        /* FORM */
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea{
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        input:focus,
+        textarea:focus{
+            outline: 2px solid var(--secondary-color);
+        }
+
+        form button{
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover{
+            background: var(--secondary-color);
+        }
+
+        /* FOOTER */
+        footer{
+            background: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .footer-links{
+            margin-top: 10px;
+        }
+
+        .footer-links a{
+            color: var(--white-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover{
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 768px){
+
+            body{
+                flex-direction: column;
+            }
+
+            nav{
+                width: 100%;
+                height: auto;
+                position: relative;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .logo{
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            main{
+                margin-left: 0;
+                width: 100%;
+            }
+
+            #hero{
+                height: auto;
+                padding: 100px 20px;
+            }
+
+            .hero-content h1{
+                font-size: 2rem;
+            }
+
+            section{
+                padding: 40px 20px;
+            }
+
+            form{
+                width: 100%;
+            }
+
+            .skills-list{
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <h2 class="logo">Portfolio</h2>
+
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <header id="hero">
+
+            <div class="hero-content">
+
+                <h1>Juan Dela Cruz</h1>
+
+                <p class="title">
+                    Frontend Web Developer
+                </p>
+
+                <a href="#contact">
+                    <button>Contact Me</button>
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- ABOUT -->
+        <section id="about">
+
+            <h2>About Me</h2>
+
+            <p>
+                I am an aspiring web developer passionate about creating modern
+                and responsive websites. I enjoy learning new technologies and
+                improving my programming skills every day. My goal is to become
+                a professional software developer and contribute to innovative
+                digital solutions. I am hardworking, adaptable, and eager to
+                gain real-world experience in the tech industry.
+            </p>
+
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience">
+
+            <h2>Work Experience</h2>
+
+            <div class="card">
+
+                <h3>Frontend Developer Intern</h3>
+
+                <p>
+                    ABC Tech Solutions | 2024 - Present
+                </p>
+
+                <ul>
+                    <li>Developed responsive web pages using HTML and CSS.</li>
+                    <li>Collaborated with the design team for UI improvements.</li>
+                    <li>Fixed website bugs and optimized page layouts.</li>
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <h3>IT Support Assistant</h3>
+
+                <p>
+                    XYZ Computer Center | 2023 - 2024
+                </p>
+
+                <ul>
+                    <li>Provided technical support to customers.</li>
+                    <li>Installed and configured software applications.</li>
+                    <li>Maintained computer systems and troubleshooting issues.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+
+            <h2>Education</h2>
+
+            <div class="card">
+
+                <h3>
+                    Bachelor of Science in Information Technology
+                </h3>
+
+                <p>
+                    Quezon City University
+                </p>
+
+                <p>
+                    Expected Graduation Year: 2026
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+
+            <h2>Technical Skills</h2>
+
+            <ul class="skills-list">
+
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>R Programming</li>
+                <li>SQL</li>
+                <li>Git & GitHub</li>
+
+            </ul>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+
+            <h2>Contact Me</h2>
+
+            <form>
+
+                <label for="name">Name</label>
+                <input type="text" id="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+
+            </form>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>
+                © 2026 Juan Dela Cruz. All Rights Reserved.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // PROBLEM 1 - VALID PARENTHESES
+
+        function isValidParentheses(str){
+
+            let stack = [];
+
+            let pairs = {
+                ')': '(',
+                '}': '{',
+                ']': '['
+            };
+
+            for(let char of str){
+
+                // OPEN BRACKETS
+                if(char === '(' || char === '{' || char === '['){
+
+                    stack.push(char);
+
+                }
+
+                // CLOSE BRACKETS
+                else{
+
+                    let top = stack.pop();
+
+                    if(top !== pairs[char]){
+
+                        return false;
+                    }
+                }
+            }
+
+            return stack.length === 0;
+        }
+
+        // TEST CASES
+        console.log(isValidParentheses("()"));
+        console.log(isValidParentheses("()[]{}"));
+        console.log(isValidParentheses("(]"));
+        console.log(isValidParentheses("([)]"));
+        console.log(isValidParentheses("{[]}"));
+
+
+
+        // PROBLEM 2 - TWO SUM
+
+        function findTwoSum(nums, target){
+
+            for(let i = 0; i < nums.length; i++){
+
+                for(let j = i + 1; j < nums.length; j++){
+
+                    if(nums[i] + nums[j] === target){
+
+                        return [i, j];
+                    }
+                }
+            }
+        }
+
+        // TEST CASES
+        console.log(findTwoSum([2,7,11,15], 9));
+        console.log(findTwoSum([3,2,4], 6));
+        console.log(findTwoSum([1,5,8,10], 13));
+
+    </script>
+
+</body>
+</html>
